@@ -1,0 +1,387 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=IBM+Plex+Sans+KR:wght@300;400&display=swap");
+
+/* ===== 1. 포스터 판 (맥북 프로 16 화면 크기) ===== */
+body {
+  background-color: #e4dfd7;
+}
+.poster {
+  position: relative;
+  width: 1728px;
+  height: 952px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8f5ef, #e4dfd7);
+  color: #161412;
+  font-family: "Archivo", sans-serif;
+  font-weight: 300;
+}
+.poster p,
+.poster h1,
+.poster div {
+  position: absolute;
+}
+
+/* ===== 2. 타이틀 (글씨는 움직이지 않음) ===== */
+.title {
+  font-size: 100px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.t-the { top: 48px; left: 96px; }
+.t-seoul { top: 48px; right: 101px; }
+.t-spirits { top: 152px; left: 96px; }
+.t-fair { top: 257px; left: 96px; }
+.t-vol { top: 257px; right: 100px; }
+
+/* ===== 3. 부제와 설명 ===== */
+.sub-head { top: 224px; right: 104px; font-size: 15px; font-weight: 500; }
+.sub-vol { top: 244px; right: 104px; font-size: 13px; color: #8a857d; }
+.desc { top: 266px; left: 335px; width: 314px; font-size: 14px; line-height: 1.45; color: #8a857d; }
+.quote { top: 330px; left: 332px; width: 320px; font-size: 13px; line-height: 1.45; color: #8a857d; }
+
+/* ===== 4. 정보 5칸 ===== */
+.info { top: 423px; }
+.i1 { left: 96px; }
+.i2 { left: 417px; }
+.i3 { left: 724px; }
+.i4 { left: 1032px; }
+.i5 { left: 1339px; }
+.info p { position: static; }
+.info-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; margin-bottom: 7px; }
+.info-text { font-size: 13px; line-height: 1.35; color: #8a857d; }
+
+/* ===== 5. 선 ===== */
+.line-h,
+.line-v {
+  background-color: #161412;
+}
+.info-rule { top: 411px; left: 96px; width: 1536px; height: 1px; }
+.counter { top: 830px; left: 96px; width: 1536px; height: 2px; }
+.col { top: 411px; width: 1px; height: 64px; }
+.c1 { left: 403px; }
+.c2 { left: 710px; }
+.c3 { left: 1018px; }
+.c4 { left: 1325px; }
+.frame { top: 630px; width: 1px; height: 200px; }
+.f1 { left: 96px; }
+.f2 { left: 403px; }
+.f3 { left: 710px; }
+.f4 { left: 1018px; }
+.f5 { left: 1325px; }
+
+/* ===== 6. 진열장 라벨 ===== */
+.vlabel {
+  top: 630px;
+  margin-left: 8px;
+  background: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  writing-mode: vertical-rl; /* 세로쓰기 */
+  transform: rotate(180deg); /* 아래에서 위로 읽히게 */
+}
+.name { top: 844px; font-size: 12px; color: #8a857d; }
+.name b { font-weight: 500; color: #161412; margin-right: 16px; }
+.n1 { left: 106px; }
+.n2 { left: 413px; }
+.n3 { left: 720px; }
+.n4 { left: 1028px; }
+.n5 { left: 1335px; }
+.name { transition: color 0.3s; }
+.name.on { color: #161412; } /* 호버한 잔의 이름이 진해짐 */
+
+.detail {
+  top: 866px;
+  font-size: 12px;
+  color: #8a857d;
+  opacity: 0; /* 평소엔 숨김 */
+  transform: translateY(-4px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.detail.on {
+  opacity: 1; /* 호버하면 나타남 */
+  transform: translateY(0);
+}
+.d1 { left: 136px; }
+.d2 { left: 443px; }
+.d3 { left: 750px; }
+.d4 { left: 1058px; }
+.d5 { left: 1365px; }
+
+/* ===== 7. 하단 ===== */
+.foot { top: 904px; font-size: 12px; color: #8a857d; }
+.org { left: 96px; font-family: "IBM Plex Sans KR", sans-serif; }
+.age { left: 1018px; font-family: "IBM Plex Sans KR", sans-serif; }
+.guide { right: 96px; }
+
+/* ===== 8. 잔 ===== */
+.glass {
+  top: 622px;
+  width: 154px;
+  height: 216px;
+  cursor: pointer;
+  z-index: 2;
+}
+.wine { left: 173px; }
+.whisky { left: 480px; }
+.korean { left: 787px; }
+.gin { left: 1094px; }
+.glassware { left: 1345px; top: 631px; width: 280px; height: 206px; } /* 주병 + 작은 잔 3개라 칸 안에서 넓게 */
+
+.art {
+  width: 100%;
+  height: 100%;
+  overflow: visible; /* 위에서 떨어지는 술 줄기가 잘리지 않게 */
+  transform-origin: 50% 100%; /* 바닥을 기준으로 커짐 */
+  transition: transform 0.4s ease-out;
+}
+.glass:hover .art {
+  transform: scale(1.12); /* 호버하면 12% 확대 */
+}
+.glassware:hover .art {
+  transform: scale(1.04); /* 글라스웨어는 칸을 넘지 않게 조금만 */
+}
+
+.line {
+  fill: none;
+  stroke: #161412;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.white {
+  fill: #ffffff;
+  opacity: 0;
+  animation: show 1s ease-out 1.6s both; /* 선이 어느 정도 그려진 뒤 흰 면이 채워짐 */
+}
+.line.white { fill: #ffffff; opacity: 1; animation: draw-svg 1.6s ease-in-out both; }
+.hl { stroke-width: 3; }
+.ice { fill: rgba(255, 255, 255, 0.7); }
+
+.shadow {
+  top: 821px;
+  width: 170px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(rgba(130, 122, 112, 0.45), rgba(130, 122, 112, 0) 70%);
+}
+.s1 { left: 165px; }
+.s2 { left: 472px; }
+.s3 { left: 779px; }
+.s4 { left: 1086px; }
+.s5 { left: 1345px; width: 280px; }
+
+/* ===== 9. 서일페 모티프 ① 선 그리기 : 처음 열면 선이 펜으로 그리듯 나타남 ===== */
+.line-h {
+  transform-origin: left;
+  animation: draw-h 1.2s ease-in-out both;
+}
+@keyframes draw-h {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.col {
+  transform-origin: top;
+  animation: draw-v 0.6s ease-out 1s both;
+}
+@keyframes draw-v {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.line {
+  stroke-dasharray: 1; /* 선 전체 길이를 1로 보고 */
+  stroke-dashoffset: 1; /* 처음엔 다 숨겼다가 */
+  animation: draw-svg 1.6s ease-in-out both; /* 0으로 줄이면서 그려짐 */
+}
+@keyframes draw-svg {
+  to { stroke-dashoffset: 0; }
+}
+.wine .line { animation-delay: 0.6s; }
+.whisky .line { animation-delay: 0.8s; }
+.korean .line { animation-delay: 1s; }
+.gin .line { animation-delay: 1.2s; }
+.glassware .line { animation-delay: 1.4s; }
+
+/* ===== 10. 서일페 모티프 ② 프레임 선 : 세로선이 아래에서 위로 다시 그려지길 반복 ===== */
+.frame {
+  transform-origin: bottom;
+  animation: frame 8s ease-in-out infinite both;
+}
+@keyframes frame {
+  0% { transform: scaleY(0); }
+  12% { transform: scaleY(1); }
+  88% { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
+}
+.frame.f2 { animation-delay: 0.4s; }
+.frame.f3 { animation-delay: 0.8s; }
+.frame.f4 { animation-delay: 1.2s; }
+.frame.f5 { animation-delay: 1.6s; }
+
+/* ===== 11. 출렁이는 액체 ===== */
+.liquid {
+  opacity: 0;
+  animation: show 0.8s ease-out 2.4s both; /* 잔이 다 그려진 뒤 술이 보임 */
+}
+@keyframes show {
+  to { opacity: 1; }
+}
+.wave {
+  animation: wave 4s linear infinite; /* 물결이 옆으로 끊김 없이 흐름 */
+}
+@keyframes wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100px); }
+}
+.slosh {
+  animation: slosh 2.4s ease-in-out infinite alternate; /* 위아래로 부드럽게 출렁 */
+}
+@keyframes slosh {
+  from { transform: translateY(-3px); }
+  to { transform: translateY(3px); }
+}
+.level {
+  transition: transform 1.4s ease-in-out 0.3s; /* 따라지면 1.4초 동안 차오름 */
+}
+
+.wine .wave, .wine .stream { fill: #7b2232; }
+.whisky .wave, .whisky .stream { fill: #c27a2c; }
+.korean .wave, .korean .stream { fill: #d8cba6; }
+.gin .wave, .gin .stream { fill: #b9dcc4; }
+.glassware .wave, .glassware .pour { fill: #8e3b22; }
+
+.wine .level { transform: translateY(118px); }
+.wine.full .level { transform: translateY(52px); }
+.whisky .level { transform: translateY(212px); }
+.whisky.full .level { transform: translateY(165px); }
+.korean .level { transform: translateY(222px); }
+.korean.full .level { transform: translateY(140px); }
+.gin .level { transform: translateY(188px); }
+.gin.full .level { transform: translateY(70px); }
+.glassware .bottle .level { transform: translateY(205px); }
+.glassware.full .bottle .level { transform: translateY(238px); } /* 따르고 나면 주병 술이 줄어듦 */
+.glassware .sg1 .level { transform: translateY(285px); } /* 작은 잔은 처음엔 비어 있음 */
+.glassware .sg2 .level { transform: translateY(285px); }
+.glassware .sg3 .level { transform: translateY(285px); }
+.glassware.full .sg1 .level { transform: translateY(232px); transition-delay: 0.7s; }
+.glassware.full .sg2 .level { transform: translateY(218px); transition-delay: 2.1s; }
+.glassware.full .sg3 .level { transform: translateY(222px); transition-delay: 3.5s; }
+
+/* ===== 12. 술 따르기 ===== */
+.stream {
+  transform-box: fill-box;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.full .stream {
+  animation: pour 1.8s ease-in-out;
+}
+@keyframes pour {
+  0% { transform: scaleY(0); opacity: 1; }
+  35% { transform: scaleY(1); opacity: 1; }
+  75% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+.stopper {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.5s ease-out;
+}
+.full .stopper {
+  transform: translate(-58px, 228px); /* 마개를 빼서 테이블에 내려둠 */
+}
+
+/* ===== 12-1. 글라스웨어 : 주병이 잔 3개를 옮겨 다니며 따름 ===== */
+.bottle {
+  transform-box: view-box;
+  transform-origin: 100px 141px; /* 주병 몸통 가운데를 기준으로 기울어짐 */
+}
+.full .bottle {
+  animation: bottle 5s ease-in-out;
+}
+@keyframes bottle {
+  0% { transform: translate(0, 0) rotate(0) scale(1); }
+  12% { transform: translate(37px, 17px) rotate(110deg) scale(0.85); } /* 1번 잔 위로 */
+  30% { transform: translate(37px, 17px) rotate(110deg) scale(0.85); }
+  40% { transform: translate(102px, 7px) rotate(110deg) scale(0.85); } /* 2번 잔 위로 */
+  58% { transform: translate(102px, 7px) rotate(110deg) scale(0.85); }
+  68% { transform: translate(167px, 2px) rotate(110deg) scale(0.85); } /* 3번 잔 위로 */
+  86% { transform: translate(167px, 2px) rotate(110deg) scale(0.85); }
+  100% { transform: translate(0, 0) rotate(0) scale(1); } /* 제자리로 */
+}
+.pour {
+  transform-box: fill-box;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.bottle .level {
+  transform-box: view-box;
+  transform-origin: 100px 141px; /* 주병과 같은 기준점 */
+}
+.full .bottle .level {
+  animation: bottle-liquid 5s ease-in-out; /* 병이 기울어도 술 표면은 수평 유지 + 따를수록 줄어듦 */
+}
+@keyframes bottle-liquid {
+  0% { transform: rotate(0) translateY(205px); }
+  12% { transform: rotate(-110deg) translateY(125px); } /* 병과 반대로 돌려 표면을 수평으로 */
+  30% { transform: rotate(-110deg) translateY(140px); } /* 1번 잔에 따르며 줄어듦 */
+  40% { transform: rotate(-110deg) translateY(140px); }
+  58% { transform: rotate(-110deg) translateY(155px); } /* 2번 잔 */
+  68% { transform: rotate(-110deg) translateY(155px); }
+  86% { transform: rotate(-110deg) translateY(172px); } /* 3번 잔 */
+  100% { transform: rotate(0) translateY(238px); } /* 세우면 남은 술만 */
+}
+.full .p1 { animation: pour 0.9s ease-in-out 0.6s; }
+.full .p2 { animation: pour 0.9s ease-in-out 2s; }
+.full .p3 { animation: pour 0.9s ease-in-out 3.4s; }
+
+/* ===== 13. 기포 ===== */
+.bubbles { top: 0; left: 0; width: 100%; height: 0; }
+.wine .bubbles { top: 17px; }
+.whisky .bubbles { top: 109px; }
+.korean .bubbles { top: 26px; }
+.gin .bubbles { top: 31px; }
+.glassware .bubbles { top: 9px; }
+.bubble {
+  position: absolute;
+  border: 1.2px solid #161412;
+  border-radius: 50%;
+  opacity: 0;
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-110px); opacity: 0; }
+}
+
+/* ===== 14. 윗쪽 글씨가 좌우에서 날아옴 → 20초마다 날아가 사라졌다가 다시 나타남 ===== */
+.t-the, .t-spirits, .t-fair, .desc, .quote {
+  animation: fly-left 20s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both; /* 왼쪽 글씨 */
+}
+.t-seoul, .t-vol, .sub-head, .sub-vol {
+  animation: fly-right 20s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both; /* 오른쪽 글씨 */
+}
+/* 20초 중 : 처음 1초 동안 들어오고 → 17초 머물고 → 1초 동안 나가며 사라짐 → 1초 비어 있음 */
+@keyframes fly-left {
+  0% { transform: translateX(-120px); opacity: 0; }
+  5% { transform: translateX(0); opacity: 1; }
+  90% { transform: translateX(0); opacity: 1; }
+  95% { transform: translateX(-120px); opacity: 0; }
+  100% { transform: translateX(-120px); opacity: 0; }
+}
+@keyframes fly-right {
+  0% { transform: translateX(120px); opacity: 0; }
+  5% { transform: translateX(0); opacity: 1; }
+  90% { transform: translateX(0); opacity: 1; }
+  95% { transform: translateX(120px); opacity: 0; }
+  100% { transform: translateX(120px); opacity: 0; }
+}
+/* 한 줄씩 순서대로 움직이도록 시작 시간을 조금씩 늦춤 */
+.t-the, .t-seoul { animation-delay: 0s; }
+.t-spirits { animation-delay: 0.15s; }
+.t-fair, .t-vol { animation-delay: 0.3s; }
+.sub-head, .sub-vol { animation-delay: 0.45s; }
+.desc { animation-delay: 0.5s; }
+.quote { animation-delay: 0.6s; }
